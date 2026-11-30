@@ -12,6 +12,7 @@
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
+  boot.supportedFilesystems = [ "ntfs" ];
 
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/138b0ca4-7e36-454a-b109-06c450b9a411";
@@ -34,6 +35,17 @@
     { device = "/dev/disk/by-uuid/4B9B-A866";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
+    };
+
+  fileSystems."/mnt/wdred" =
+    {
+      device = "/dev/disk/by-uuid/";
+      fsType = "ntfs3";
+      options = [
+        "nofail"
+        "uid=1000"
+        "gid=100"
+      ];
     };
 
   swapDevices =
