@@ -39,7 +39,7 @@
 
   fileSystems."/mnt/wdred" =
     {
-      device = "/dev/disk/by-uuid/";
+      device = "/dev/disk/by-uuid/01D8AE416F005670";
       fsType = "ntfs3";
       options = [
         "nofail"
@@ -55,4 +55,3 @@
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }
-
