@@ -56,7 +56,7 @@ valkey:
         main:
           image:
             repository: mirror.gcr.io/valkey/valkey
-            tag: 9.0-alpine@sha256:0cb61366757e2bcd26500b4e8bb63cbd7117610e3e4f05aacb3c812511da7632
+            tag: 9.0-alpine@sha256:139d21c97b1a956e42e29b1e4ede4752a6ff52d1a0db9ef0ff4954a570f23976
             pullPolicy: IfNotPresent
   persistence:
     data:
