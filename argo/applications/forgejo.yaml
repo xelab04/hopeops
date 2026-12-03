@@ -40,7 +40,7 @@ spec:
 
     - chart: forgejo
       repoURL: oci://code.forgejo.org/forgejo-helm/forgejo
-      targetRevision: 17.1.6
+      targetRevision: 17.3.3
       helm:
         releaseName: forgejo
         valueFiles:
