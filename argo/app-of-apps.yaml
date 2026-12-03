@@ -13,9 +13,9 @@ spec:
     repoURL: https://github.com/xelab04/hopeops.git
     targetRevision: HEAD
   syncPolicy:
-    automated:
-      enabled: true
-      selfHeal: true
+    # automated:
+      # enabled: true
+      # selfHeal: true
       # prune: true
     syncOptions:
       - CreateNamespace=true
