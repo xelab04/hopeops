@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: towonel-c4sp
+  name: towonel-c4sp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: towonel-c4sp
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: towonel-c4sp
+    spec:
+      containers:
+      - image: codeberg.org/towonel/towonel-agent:1.10.0
+        name: towonel-agent
+        resources: {}
+        env:
+          - name: TOWONEL_INVITE_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: towonel-inv-key
+                key: TOWONEL_C4SP_TOKEN
+          - name: TOWONEL_AGENT_SERVICES
+            valueFrom:
+              configMapKeyRef:
+                name: towonel-hostnames
+                key: TOWONEL_C4SP_SERVICES
+
+status: {}
