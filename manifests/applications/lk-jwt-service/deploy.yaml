@@ -27,7 +27,7 @@ spec:
       containers:
       - name: lk-jwt-service
         # renovate: datasource=docker depName=ghcr.io/element-hq/lk-jwt-service
-        image: ghcr.io/element-hq/lk-jwt-service:0.5.0
+        image: ghcr.io/element-hq/lk-jwt-service:0.10.1
         ports:
         - containerPort: 8081
         env:
