@@ -6,6 +6,12 @@ containerSecurityContext:
   runAsNonRoot: true
   runAsUser: 1000
 
+service:
+  ssh:
+    type: LoadBalancer
+    loadBalancerIP: 192.168.0.61
+    port: 22
+
 ingress:
   enabled: true
   className: traefik
@@ -59,12 +65,12 @@ gitea:
     server:
       APP_DATA_PATH: /data/gitea
       DOMAIN: git.alexbissessur.dev
-      SSH_DOMAIN: gitssh.alexbissessur.dev
+      SSH_DOMAIN: dyn.alexbissessur.dev
       HTTP_PORT: 3000
       ROOT_URL: https://git.alexbissessur.dev
       DISABLE_SSH: false
-      SSH_PORT: 22
-      SSH_LISTEN_PORT: 22
+      SSH_PORT: 2200
+      SSH_LISTEN_PORT: 2200
       LFS_START_SERVER: true
       OFFLINE_MODE: true
 
