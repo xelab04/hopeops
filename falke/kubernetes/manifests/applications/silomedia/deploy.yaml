@@ -35,6 +35,11 @@ spec:
         - mountPath: /mnt/media
           name: silo-media
           readOnly: true
+        - mountPath: /config
+          name: silo-config
+        - mountPath: /var/lib/silo/artwork
+          name: silo-artwork
+
         - mountPath: /tmp/silo-transcode
           name: silo-transcode
         - mountPath: /tmp/silo-download-artifacts
@@ -48,6 +53,10 @@ spec:
         - name: silo-config
           hostPath:
             path: /mnt/wdred/k8s-data/silo-media/config
+            type: Directory
+        - name: silo-artwork
+          hostPath:
+            path: /mnt/wdred/SiloMedia/artwork
             type: Directory
 
         - name: silo-transcode
