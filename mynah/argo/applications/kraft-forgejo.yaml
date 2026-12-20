@@ -22,5 +22,5 @@ spec:
       helm:
         releaseName: forgejo
         valueFiles:
-          - $values/manifests/applications/kraft-forgejo/values.yaml
+          - $values/mynah/manifests/applications/kraft-forgejo/values.yaml
         ignoreMissingValueFiles: true

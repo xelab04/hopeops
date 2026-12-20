@@ -26,5 +26,5 @@ spec:
       helm:
         releaseName: ollama
         valueFiles:
-          - $values/manifests/applications/ollama/values.yaml
+          - $values/mynah/manifests/applications/ollama/values.yaml
         ignoreMissingValueFiles: true

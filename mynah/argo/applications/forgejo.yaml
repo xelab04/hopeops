@@ -9,7 +9,7 @@
 #     server: https://kubernetes.default.svc
 #   project: default
 #   source:
-#     path: manifests/applications/forgejo
+#     path: mynah/manifests/applications/forgejo
 #     repoURL: https://github.com/xelab04/hopeops.git
 #     targetRevision: HEAD
 #   syncPolicy:
@@ -44,5 +44,5 @@ spec:
       helm:
         releaseName: forgejo
         valueFiles:
-          - $values/manifests/applications/forgejo/values.yaml
+          - $values/mynah/manifests/applications/forgejo/values.yaml
         ignoreMissingValueFiles: true

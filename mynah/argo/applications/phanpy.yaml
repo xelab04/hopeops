@@ -22,7 +22,7 @@ spec:
 
     - repoURL: https://github.com/xelab04/hopeops.git
       targetRevision: main
-      path: manifests/applications/phanpy/requirements
+      path: mynah/manifests/applications/phanpy/requirements
 
     - chart: app-template
       repoURL: https://bjw-s-labs.github.io/helm-charts/
@@ -30,5 +30,5 @@ spec:
       helm:
         # releaseName: app-template
         valueFiles:
-          - $values/manifests/applications/phanpy/values.yaml
+          - $values/mynah/manifests/applications/phanpy/values.yaml
         ignoreMissingValueFiles: true

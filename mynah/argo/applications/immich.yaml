@@ -22,5 +22,5 @@ spec:
       helm:
         releaseName: immich
         valueFiles:
-          - $values/manifests/applications/immich/values.yaml
+          - $values/mynah/manifests/applications/immich/values.yaml
         ignoreMissingValueFiles: true

@@ -26,5 +26,5 @@ spec:
       helm:
         releaseName: docker-registry-ui
         valueFiles:
-          - $values/manifests/applications/docker-registry-ui/values.yaml
+          - $values/mynah/manifests/applications/docker-registry-ui/values.yaml
         ignoreMissingValueFiles: false

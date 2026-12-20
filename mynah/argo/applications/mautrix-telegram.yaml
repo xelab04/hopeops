@@ -9,7 +9,7 @@ spec:
     server: https://kubernetes.default.svc
   project: default
   source:
-    path: manifests/applications/mautrix-telegram
+    path: mynah/manifests/applications/mautrix-telegram
     repoURL: https://github.com/xelab04/hopeops.git
     targetRevision: HEAD
   syncPolicy:
