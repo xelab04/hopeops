@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: silo-media
+  name: silo-media
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: silo-media
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: silo-media
+    spec:
+      containers:
+      - image: ghcr.io/silo-server/silo-server:latest
+        name: silo-server
+        ports:
+        - containerPort: 8080
+        - containerPort: 8096
+        - containerPort: 13378
+        resources: {}
+
+        volumeMounts:
+        - mountPath: /mnt/media
+          name: silo-media
+          readOnly: true
+        - mountPath: /tmp/silo-transcode
+          name: silo-transcode
+        - mountPath: /tmp/silo-download-artifacts
+          name: silo-download-artifacts
+
+      volumes:
+        - name: silo-media
+          hostPath:
+            path: /mnt/wdred/SiloMedia
+            type: Directory
+        - name: silo-config
+          hostPath:
+            path: /mnt/wdred/k8s-data/silo-media/config
+            type: Directory
+
+        - name: silo-transcode
+          emptyDir:
+            sizeLimit: 500Mi
+            medium: Memory
+
+        - name: silo-download-artifacts
+          emptyDir:
+            sizeLimit: 500Mi
+            medium: Memory
+
+status: {}
