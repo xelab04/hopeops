@@ -21,4 +21,7 @@ spec:
         ports:
         - containerPort: 8000
         resources: {}
+        envFrom:
+          - secretRef:
+              name: ilo-connection
 status: {}
